@@ -103,7 +103,8 @@ begin
     Height := ScaleY(32);
   end;
 
-  InitializeBitmapImageFromIcon(icoAdminUser, ExpandConstant('{tmp}') + '\{#wpReposAdminIcon}', wpReposAdmin.SurfaceColor, [32, 48, 64]);
+  //ExtractTemporaryFile('{#wpReposAdminIcon}');
+  InitializeBitmapImageFromIcon(icoAdminUser, ExpandConstant('{tmp}') + '\{#wpReposAdminIcon}', wpReposAdmin.SurfaceColor, [32]);
 
   { lblAdminIcon }
   lblAdminIcon := TLabel.Create(wpReposAdmin);

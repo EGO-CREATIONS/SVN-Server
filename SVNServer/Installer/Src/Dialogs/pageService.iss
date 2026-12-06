@@ -148,7 +148,8 @@ begin
     Height := ScaleY(32);
   end;
 
-  InitializeBitmapImageFromIcon(icoService, ExpandConstant('{tmp}') + '\{#wpServiceIcon}', wpService.SurfaceColor, [32, 48, 64]);
+  //ExtractTemporaryFile('{#wpServiceIcon}');
+  InitializeBitmapImageFromIcon(icoService, ExpandConstant('{tmp}') + '\{#wpServiceIcon}', wpService.SurfaceColor, [32]);
 
   { lblSvcPageDescription }
   lblSvcPageDescription := TLabel.Create(wpService);

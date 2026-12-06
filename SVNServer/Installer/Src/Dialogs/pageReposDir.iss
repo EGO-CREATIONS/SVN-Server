@@ -95,8 +95,9 @@ begin
     Height := ScaleY(32);
   end;
 
-  InitializeBitmapImageFromIcon(icoReposDir, ExpandConstant('{tmp}') + '\{#wpReposDirIcon}', wpReposDir.SurfaceColor, [32, 48, 64]);
 
+  //ExtractTemporaryFile('{#wpReposDirIcon}');
+  InitializeBitmapImageFromIcon(icoReposDir, ExpandConstant('{tmp}') + '\{#wpReposDirIcon}', wpReposDir.SurfaceColor, [32]);
   
   { lblReposDirIcon }
   lblReposDirIcon := TLabel.Create(wpReposDir);

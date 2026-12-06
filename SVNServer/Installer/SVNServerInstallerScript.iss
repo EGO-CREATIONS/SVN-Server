@@ -112,28 +112,27 @@ Name: "{code:GetReposDir}"
 Name: "{app}"; Flags: uninsalwaysuninstall
 
 [Files]
-// temporary files
-Source: ".\Res\Databases.ico"; Flags: dontcopy noencryption
-Source: ".\Res\ServiceController.ico"; Flags: dontcopy noencryption
-Source: ".\Res\ReposAdminUser.ico"; Flags: dontcopy noencryption
-Source: ".\Res\ScheduledTaskConfig.xml"; Flags: dontcopy noencryption
-// 
+Source: ".\Res\Databases.ico"; DestDir: "{tmp}"; Flags: dontcopy noencryption
+Source: ".\Res\ServiceController.ico"; DestDir: "{tmp}"; Flags: dontcopy noencryption
+Source: ".\Res\ReposAdminUser.ico"; DestDir: "{tmp}"; Flags: dontcopy noencryption
+Source: ".\Res\ScheduledTaskConfig.xml"; DestDir: "{tmp}"; Flags: dontcopy noencryption
 Source: "..\Files\agent\SVNServerAgent.exe"; DestDir: "{app}\agent"
-Source: "..\Files\bin\libapr-1.dll"; DestDir: "{app}\bin"; Flags: ignoreversion
-Source: "..\Files\bin\libaprutil-1.dll"; DestDir: "{app}\bin"; Flags: ignoreversion
-Source: "..\Files\bin\libsvn_client-1.dll"; DestDir: "{app}\bin"; Flags: ignoreversion
-Source: "..\Files\bin\libsvn_delta-1.dll"; DestDir: "{app}\bin"; Flags: ignoreversion
-Source: "..\Files\bin\libsvn_diff-1.dll"; DestDir: "{app}\bin"; Flags: ignoreversion
-Source: "..\Files\bin\libsvn_fs-1.dll"; DestDir: "{app}\bin"; Flags: ignoreversion
-Source: "..\Files\bin\libsvn_fs_fs-1.dll"; DestDir: "{app}\bin"; Flags: ignoreversion
-Source: "..\Files\bin\libsvn_fs_util-1.dll"; DestDir: "{app}\bin"; Flags: ignoreversion
-Source: "..\Files\bin\libsvn_fs_x-1.dll"; DestDir: "{app}\bin"; Flags: ignoreversion
+Source: "..\Files\conf\authz.conf"; DestDir: "{app}\conf"; Flags: ignoreversion
+Source: "..\Files\conf\passwd.conf"; DestDir: "{app}\conf"; Flags: ignoreversion
+Source: "..\Files\conf\svnserve.conf"; DestDir: "{app}\conf"; Flags: ignoreversion
+Source: "..\Files\conf\svnserve.conf.template"; DestDir: "{app}\conf"; Flags: ignoreversion
+Source: "..\Files\bin\libsvn_ra_local-1.dll"; DestDir: "{app}\bin"; Flags: ignoreversion
+Source: "..\Files\bin\libsvn_ra_serf-1.dll"; DestDir: "{app}\bin"; Flags: ignoreversion
+Source: "..\Files\bin\libsvn_ra_svn-1.dll"; DestDir: "{app}\bin"; Flags: ignoreversion
 Source: "..\Files\bin\libsvn_ra-1.dll"; DestDir: "{app}\bin"; Flags: ignoreversion
 Source: "..\Files\bin\libsvn_repos-1.dll"; DestDir: "{app}\bin"; Flags: ignoreversion
 Source: "..\Files\bin\libsvn_subr-1.dll"; DestDir: "{app}\bin"; Flags: ignoreversion
 Source: "..\Files\bin\libsvn_wc-1.dll"; DestDir: "{app}\bin"; Flags: ignoreversion
-Source: "..\Files\bin\msvcp100.dll"; DestDir: "{app}\bin"; Flags: ignoreversion
-Source: "..\Files\bin\msvcr100.dll"; DestDir: "{app}\bin"; Flags: ignoreversion
+Source: "..\Files\bin\msvcp140.dll"; DestDir: "{app}\bin"; Flags: ignoreversion
+Source: "..\Files\bin\msvcp140_1.dll"; DestDir: "{app}\bin"; Flags: ignoreversion
+Source: "..\Files\bin\msvcp140_2.dll"; DestDir: "{app}\bin"; Flags: ignoreversion
+Source: "..\Files\bin\msvcp140_atomic_wait.dll"; DestDir: "{app}\bin"; Flags: ignoreversion
+Source: "..\Files\bin\msvcp140_codecvt_ids.dll"; DestDir: "{app}\bin"; Flags: ignoreversion
 Source: "..\Files\bin\svn.exe"; DestDir: "{app}\bin"; Flags: ignoreversion
 Source: "..\Files\bin\svnadmin.exe"; DestDir: "{app}\bin"; Flags: ignoreversion
 Source: "..\Files\bin\svnbench.exe"; DestDir: "{app}\bin"; Flags: ignoreversion
@@ -145,15 +144,30 @@ Source: "..\Files\bin\svnrdump.exe"; DestDir: "{app}\bin"; Flags: ignoreversion
 Source: "..\Files\bin\svnserve.exe"; DestDir: "{app}\bin"; Flags: ignoreversion
 Source: "..\Files\bin\svnsync.exe"; DestDir: "{app}\bin"; Flags: ignoreversion
 Source: "..\Files\bin\svnversion.exe"; DestDir: "{app}\bin"; Flags: ignoreversion
-Source: "..\Files\Licenses\APR License.txt"; DestDir: "{app}\Licenses"; Flags: ignoreversion
-Source: "..\Files\Licenses\APR Util License.txt"; DestDir: "{app}\Licenses"; Flags: ignoreversion
+Source: "..\Files\bin\vcruntime140.dll"; DestDir: "{app}\bin"; Flags: ignoreversion
+Source: "..\Files\bin\vcruntime140_1.dll"; DestDir: "{app}\bin"; Flags: ignoreversion
+Source: "..\Files\bin\concrt140.dll"; DestDir: "{app}\bin"; Flags: ignoreversion
+Source: "..\Files\bin\libapr-1.dll"; DestDir: "{app}\bin"; Flags: ignoreversion
+Source: "..\Files\bin\libaprutil-1.dll"; DestDir: "{app}\bin"; Flags: ignoreversion
+Source: "..\Files\bin\libsvn_fs-1.dll"; DestDir: "{app}\bin"; Flags: ignoreversion
+Source: "..\Files\bin\libsvn_fs_x-1.dll"; DestDir: "{app}\bin"; Flags: ignoreversion
+Source: "..\Files\bin\libsvn_fs_util-1.dll"; DestDir: "{app}\bin"; Flags: ignoreversion
+Source: "..\Files\bin\libsvn_fs_fs-1.dll"; DestDir: "{app}\bin"; Flags: ignoreversion
+Source: "..\Files\bin\libsvn_diff-1.dll"; DestDir: "{app}\bin"; Flags: ignoreversion
+Source: "..\Files\bin\libsvn_delta-1.dll"; DestDir: "{app}\bin"; Flags: ignoreversion
+Source: "..\Files\bin\libsvn_client-1.dll"; DestDir: "{app}\bin"; Flags: ignoreversion
+Source: "..\Files\Licenses\Apache Portable Runtime License.txt"; DestDir: "{app}\Licenses"; Flags: ignoreversion
+Source: "..\Files\Licenses\Apache Portable Runtime Notice.txt"; DestDir: "{app}\Licenses"; Flags: ignoreversion
+Source: "..\Files\Licenses\Apache Portable Runtime Utility License.txt"; DestDir: "{app}\Licenses"; Flags: ignoreversion
+Source: "..\Files\Licenses\Apache Portable Runtime Utility Notice.txt"; DestDir: "{app}\Licenses"; Flags: ignoreversion
+Source: "..\Files\Licenses\Apache Serf License.txt"; DestDir: "{app}\Licenses"; Flags: ignoreversion
+Source: "..\Files\Licenses\Apache Serf Notice.txt"; DestDir: "{app}\Licenses"; Flags: ignoreversion
+Source: "..\Files\Licenses\Apache Subversion License.txt"; DestDir: "{app}\Licenses"; Flags: ignoreversion
+Source: "..\Files\Licenses\Apache Subversion Notice.txt"; DestDir: "{app}\Licenses"; Flags: ignoreversion
+Source: "..\Files\Licenses\Expat License.txt"; DestDir: "{app}\Licenses"; Flags: ignoreversion
 Source: "..\Files\Licenses\OpenSSL License.txt"; DestDir: "{app}\Licenses"; Flags: ignoreversion
-Source: "..\Files\Licenses\Subversion License.txt"; DestDir: "{app}\Licenses"; Flags: ignoreversion
-Source: "..\Files\Licenses\ZLib License.txt"; DestDir: "{app}\Licenses"; Flags: ignoreversion
-Source: "..\Files\conf\authz.conf"; DestDir: "{app}\conf"; Flags: ignoreversion
-Source: "..\Files\conf\passwd.conf"; DestDir: "{app}\conf"; Flags: ignoreversion
-Source: "..\Files\conf\svnserve.conf"; DestDir: "{app}\conf"; Flags: ignoreversion
-Source: "..\Files\conf\svnserve.conf.template"; DestDir: "{app}\conf"; Flags: ignoreversion
+Source: "..\Files\Licenses\SQLite License Information.txt"; DestDir: "{app}\Licenses"; Flags: ignoreversion
+Source: "..\Files\Licenses\zlib License.txt"; DestDir: "{app}\Licenses"; Flags: ignoreversion
 
 [Run]
 Filename: "{sys}\sc.exe"; Parameters: "create {code:GetSvcInfo|0} binPath=""\""{app}\bin\svnserve.exe\"" --service --root \""{code:GetReposDir}\"" "" displayname=""{code:GetSvcInfo|1}"" depend=Tcpip start={code:GetSvcInfo|3}"; Flags: runhidden shellexec
